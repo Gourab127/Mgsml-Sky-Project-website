@@ -4,22 +4,21 @@
   <meta name="google-site-verification" content="l7UvEU74zeoHlvNSO_pc98TM0BWohfr8YFgR8cLfo94" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MGSML SKY PROJECT — Home</title>
+  <title>MGSML SKY PROJECT — Official Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #060d0b;
-      --surface-glow: #0d2b23;
-      --card-bg: #0c1915;
-      --sub-bg: #07110e;
-      --border: rgba(45, 212, 191, 0.16);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #14b8a6;
-      --accent-bright: #2dd4bf;
-      --success: #22c55e;
+      --bg-dark: #050b0e;
+      --card-border: rgba(56, 189, 248, 0.24);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-teal: #2dd4bf;
+      --accent-sky: #38bdf8;
+      --accent-gold: #facc15;
+      --accent-pink: #f472b6;
+      --success: #4ade80;
       --danger: #f87171;
     }
 
@@ -31,51 +30,55 @@
 
     body {
       font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top center, var(--surface-glow) 0%, var(--bg-dark) 52%);
+      background: linear-gradient(135deg, #061322 0%, #071f24 45%, #111827 100%);
       color: var(--text-main);
+      width: 100%;
       min-height: 100vh;
-      font-size: 15px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.7;
       overflow-x: hidden;
     }
 
-    /* Header */
+    /* Full-Width Header */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 16px;
-      background: rgba(6, 13, 11, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      background: linear-gradient(90deg, rgba(7, 23, 38, 0.96), rgba(10, 38, 44, 0.96), rgba(15, 23, 42, 0.96));
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
     }
 
     .menu-btn {
-      background: rgba(20, 184, 166, 0.12);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 19px;
-      width: 38px;
-      height: 36px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(20, 184, 166, 0.25));
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      width: 42px;
+      height: 40px;
       cursor: pointer;
       display: grid;
       place-items: center;
     }
 
     .menu-btn:hover {
-      border-color: var(--accent-bright);
-      background: rgba(45, 212, 191, 0.2);
+      filter: brightness(1.15);
     }
 
     .header-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-bright);
-      letter-spacing: 0.7px;
+      font-size: 13px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
 
@@ -83,7 +86,7 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.7);
       z-index: 45;
       display: none;
     }
@@ -95,17 +98,17 @@
     .drawer {
       position: fixed;
       top: 0;
-      left: -290px;
-      width: 280px;
+      left: -300px;
+      width: 290px;
       height: 100%;
-      background: #081310;
-      border-right: 1px solid var(--border);
+      background: linear-gradient(180deg, #071929 0%, #071e22 100%);
+      border-right: 1px solid rgba(56, 189, 248, 0.3);
       z-index: 50;
-      padding: 20px 15px;
+      padding: 22px 16px;
       transition: left 0.24s ease;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .drawer.open {
@@ -113,107 +116,116 @@
     }
 
     .drawer-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent-bright);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent-teal);
       text-transform: uppercase;
       letter-spacing: 1px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 6px;
     }
 
     .nav-btn {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-main);
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 10px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 11px 14px;
       text-align: left;
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .nav-btn:hover,
     .nav-btn.active {
-      background: rgba(20, 184, 166, 0.16);
-      border-color: rgba(45, 212, 191, 0.35);
-      color: #99f6e4;
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.35), rgba(13, 148, 136, 0.35));
+      border-color: var(--accent-teal);
+      color: #ffffff;
     }
 
     .secret-nav-btn {
       margin-top: auto;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(45, 212, 191, 0.28);
-      border-radius: 6px;
-      padding: 10px 12px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+      border: 1px dashed rgba(250, 204, 21, 0.5);
+      border-radius: 8px;
+      padding: 12px 14px;
       text-align: left;
-      color: var(--text-muted);
+      color: var(--text-main);
       cursor: pointer;
     }
 
     .secret-nav-btn:hover,
     .secret-nav-btn.active {
-      border-color: var(--accent-bright);
-      color: var(--text-main);
-      background: rgba(20, 184, 166, 0.14);
+      border-style: solid;
+      border-color: var(--accent-gold);
     }
 
     .secret-nav-label {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent-gold);
     }
 
     .secret-nav-hint {
       display: block;
       font-size: 12px;
-      color: #94a3b8;
-      margin-top: 2px;
+      color: var(--text-muted);
+      margin-top: 3px;
     }
 
-    /* Container */
+    /* Full-Width Container with Generous Outer & Inner Margins */
     .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 14px 72px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 24px 20px 84px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 32px 44px 96px;
+      }
     }
 
     /* Sky Brand Logo + Colorful Bold Brand Banner */
     .brand-hero {
+      width: 100%;
       text-align: center;
-      padding: 22px 14px 26px;
-      margin-bottom: 18px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(14, 165, 233, 0.13), rgba(16, 185, 129, 0.08) 55%, rgba(8, 17, 14, 0.78));
-      border: 1px solid var(--border);
+      padding: 32px 20px;
+      margin-bottom: 28px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0c4a6e 0%, #0f766e 48%, #312e81 100%);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.45);
     }
 
     .sky-logo-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 68px;
-      height: 68px;
-      margin-bottom: 10px;
-      border-radius: 18px;
-      background: radial-gradient(circle at 30% 25%, #38bdf8 0%, #0284c7 48%, #0f172a 100%);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.28);
+      width: 74px;
+      height: 74px;
+      margin-bottom: 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7, #14b8a6);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
     }
 
     .company-name-display {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       font-weight: 900;
-      font-size: clamp(23px, 5.2vw, 40px);
-      letter-spacing: 3px;
-      word-spacing: 12px;
+      font-size: clamp(24px, 4.8vw, 44px);
+      letter-spacing: 2px;
       line-height: 1.3;
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
+      padding: 0 8px;
     }
 
     .word-group {
@@ -225,18 +237,20 @@
     .char-colored {
       font-weight: 900;
       display: inline-block;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
     }
 
     .brand-subtitle {
-      margin-top: 8px;
-      color: var(--text-muted);
-      font-size: 14px;
+      margin-top: 12px;
+      color: #f1f5f9;
+      font-size: 15.5px;
+      font-weight: 700;
     }
 
-    /* Views & Cards */
+    /* Views & Spacious Linear Gradient Cards */
     .view {
       display: none;
+      width: 100%;
     }
 
     .view.active {
@@ -244,96 +258,143 @@
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px 22px;
+      margin-bottom: 26px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 28px 32px;
+        margin-bottom: 30px;
+      }
+    }
+
+    .grad-card-1 {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.36), rgba(15, 23, 42, 0.92));
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    .grad-card-2 {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.36), rgba(15, 23, 42, 0.92));
+      border-color: rgba(45, 212, 191, 0.42);
+    }
+
+    .grad-card-3 {
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.34), rgba(15, 23, 42, 0.92));
+      border-color: rgba(192, 132, 252, 0.42);
+    }
+
+    .grad-card-4 {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.32), rgba(15, 23, 42, 0.92));
+      border-color: rgba(250, 204, 21, 0.42);
+    }
+
+    .grad-card-5 {
+      background: linear-gradient(135deg, rgba(190, 24, 93, 0.32), rgba(15, 23, 42, 0.92));
+      border-color: rgba(244, 114, 182, 0.42);
     }
 
     .badge {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent-bright);
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      padding: 3px 9px;
-      border-radius: 4px;
-      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.7px;
     }
 
     .heading {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: #f8fafc;
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #5eead4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .desc {
       color: var(--text-muted);
-      font-size: 14.5px;
-      margin-bottom: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
-    /* List View */
+    /* Spacious List View */
     .home-list {
       list-style: none;
       display: grid;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 14px;
+      margin-top: 12px;
     }
 
     .home-list li {
-      background: var(--sub-bg);
-      border: 1px solid rgba(45, 212, 191, 0.12);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 14.5px;
-      color: #e2e8f0;
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.16), rgba(13, 148, 136, 0.16), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
     }
 
-    /* Slim Horizontal Buttons */
+    .upcoming-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #0f172a;
+      background: linear-gradient(90deg, #facc15, #fb923c);
+    }
+
+    /* Buttons with Generous Gap */
     .btn-row-slim {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 14px;
+      margin-top: 6px;
     }
 
     .main-btn {
-      background: linear-gradient(90deg, #0d9488, #0284c7);
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      padding: 8px 18px;
-      min-width: 120px;
-      height: 36px;
-      font-size: 13.5px;
-      font-weight: 700;
+      background: linear-gradient(90deg, #0284c7, #0d9488, #2563eb);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 10px 20px;
+      min-height: 40px;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-decoration: none;
       white-space: nowrap;
     }
 
     .main-btn:hover {
-      filter: brightness(1.08);
+      filter: brightness(1.12);
     }
 
     .sub-btn {
-      background: rgba(20, 184, 166, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(45, 212, 191, 0.25);
-      border-radius: 5px;
-      padding: 8px 16px;
-      min-width: 112px;
-      height: 36px;
-      font-size: 13.5px;
-      font-weight: 700;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.18));
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 8px;
+      padding: 10px 18px;
+      min-height: 40px;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -343,51 +404,98 @@
 
     .sub-btn:hover,
     .sub-btn.active {
-      background: rgba(20, 184, 166, 0.24);
-      border-color: var(--accent-bright);
-      color: #99f6e4;
+      background: linear-gradient(90deg, #0d9488, #0284c7);
+      border-color: #ffffff;
     }
 
-    /* 3-Per-Row Horizontal Merged Social & Company Link Strip with Real SVG Logos */
+    .output-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(19, 78, 74, 0.45));
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      white-space: pre-line;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: none;
+    }
+
+    .output-box.open {
+      display: block;
+    }
+
+    /* Custom Section (Placed Above Social Media Links) */
+    .custom-box-display {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(14, 165, 233, 0.22));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      white-space: pre-line;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Support System (2 Empty Boxes Ready for Admin Input) */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .support-box {
+      border-radius: 12px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.35));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+
+    .support-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .support-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
+    /* Official Social & Ecosystem Links Grid */
     .merged-links-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid rgba(45, 212, 191, 0.26);
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
     }
 
     .merged-link-btn {
       text-decoration: none;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      height: 40px;
-      padding: 0 8px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 9px;
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: filter 0.15s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
     .merged-link-btn:hover {
-      filter: brightness(1.12);
-    }
-
-    .merged-link-btn:nth-child(3n) {
-      border-right: none;
-    }
-
-    .merged-link-btn:nth-last-child(-n+3) {
-      border-bottom: none;
+      transform: translateY(-2px);
+      filter: brightness(1.1);
     }
 
     .soc-svg-wrap {
@@ -400,121 +508,108 @@
     }
 
     .soc-svg-wrap svg {
-      width: 17px;
-      height: 17px;
-      display: block;
-    }
-
-    .output-box {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 6px;
-      background: var(--sub-bg);
-      border: 1px solid rgba(45, 212, 191, 0.28);
-      white-space: pre-line;
-      font-size: 14.5px;
-      color: #e2e8f0;
-      display: none;
-    }
-
-    .output-box.open {
+      width: 18px;
+      height: 18px;
       display: block;
     }
 
     /* Secret Admin & Inline Save Buttons */
     .hint-box {
-      background: rgba(20, 184, 166, 0.1);
-      border: 1px solid rgba(45, 212, 191, 0.28);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 13.5px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
       color: #99f6e4;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .admin-block {
-      background: var(--sub-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
     }
 
     .admin-block-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--accent-bright);
-      margin-bottom: 10px;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--accent-teal);
+      margin-bottom: 14px;
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .field label {
       display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 5px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 7px;
     }
 
     .input-save-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: flex-start;
     }
 
     .input-save-row input,
     .input-save-row textarea {
       flex: 1;
-      background: #050c0a;
-      color: #f8fafc;
-      border: 1px solid rgba(45, 212, 191, 0.2);
-      border-radius: 5px;
-      padding: 9px 11px;
+      background: #060d14;
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
       font-family: inherit;
       font-size: 14px;
+      font-weight: 600;
     }
 
     .input-save-row textarea {
-      min-height: 76px;
+      min-height: 82px;
       resize: vertical;
     }
 
     .single-save-btn {
-      background: linear-gradient(90deg, #0d9488, #0284c7);
-      color: #fff;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      color: #ffffff;
       border: none;
-      border-radius: 5px;
-      height: 36px;
-      padding: 0 14px;
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: 8px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 13.5px;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
 
     .plain-input {
       width: 100%;
-      background: #050c0a;
-      color: #f8fafc;
-      border: 1px solid rgba(45, 212, 191, 0.2);
-      border-radius: 5px;
-      padding: 9px 11px;
+      background: #060d14;
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
     }
 
     .secondary-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 5px;
-      height: 36px;
-      padding: 0 15px;
-      font-size: 13.5px;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      height: 40px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -523,17 +618,17 @@
 
     .msg-ok {
       color: var(--success);
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 10px;
       min-height: 20px;
     }
 
     .msg-err {
       color: var(--danger);
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 10px;
       min-height: 20px;
     }
   </style>
@@ -543,7 +638,7 @@
   <!-- Header -->
   <header>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-    <span class="header-tag">Official Project Portal</span>
+    <span class="header-tag">MGSML SKY PROJECT • OFFICIAL PORTAL</span>
   </header>
 
   <!-- Slide Drawer -->
@@ -551,7 +646,6 @@
   <aside class="drawer" id="drawer">
     <div class="drawer-title">Navigation</div>
     <button type="button" class="nav-btn active" data-view="homeView">🏠 Home</button>
-
     <button type="button" class="secret-nav-btn" data-view="secretAdminView" id="secretMenuBtn">
       <span class="secret-nav-label">🔒 Secret Control</span>
       <span class="secret-nav-hint" id="menuSecretHint">PIN protected • Authorized access</span>
@@ -563,22 +657,8 @@
     <section class="brand-hero">
       <div class="sky-logo-wrap" aria-label="MGSML Sky Project Logo">
         <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="skySun" x1="20" y1="10" x2="46" y2="34" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FDE047"/>
-              <stop offset="100%" stop-color="#FB923C"/>
-            </linearGradient>
-            <linearGradient id="skyCloud" x1="12" y1="24" x2="54" y2="50" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="100%" stop-color="#BAE6FD"/>
-            </linearGradient>
-          </defs>
-          <!-- Horizon Sun / Sky Orbit -->
-          <circle cx="43" cy="21" r="9" fill="url(#skySun)"/>
-          <path d="M12 22C18 13 31 10 42 13" stroke="#7DD3FC" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
-          <!-- Sky Cloud Silhouette -->
-          <path d="M21 47H45C50.5228 47 55 42.7467 55 37.5C55 32.55 51.02 28.48 45.95 28.04C44.14 21.7 38.12 17 31 17C22.7157 17 16 23.4919 16 31.5C16 31.83 16.01 32.16 16.03 32.48C12.04 33.43 9 36.88 9 41C9 44.3137 11.9101 47 15.5 47H21Z" fill="url(#skyCloud)"/>
-          <!-- Rising Sky Spark -->
+          <circle cx="43" cy="21" r="9" fill="#FDE047"/>
+          <path d="M21 47H45C50.5 47 55 42.7 55 37.5C55 32.5 51 28.5 46 28C44.1 21.7 38.1 17 31 17C22.7 17 16 23.5 16 31.5C12 33.4 9 36.9 9 41C9 44.3 11.9 47 15.5 47H21Z" fill="#FFFFFF"/>
           <path d="M31 25L32.8 29.2L37 31L32.8 32.8L31 37L29.2 32.8L25 31L29.2 29.2L31 25Z" fill="#0284C7"/>
         </svg>
       </div>
@@ -588,32 +668,56 @@
 
     <!-- HOME VIEW -->
     <section class="view active" id="homeView">
-      <!-- Top List View -->
-      <div class="card">
-        <span class="badge">Project Contents</span>
+      <!-- 1. Project Contents & Upcoming Future Features List -->
+      <div class="card grad-card-1">
+        <span class="badge">Project Contents &amp; Future Roadmap</span>
         <h1 class="heading" id="homeListHeading"></h1>
         <p class="desc" id="homeListIntro"></p>
         <ul class="home-list" id="homeListItems"></ul>
       </div>
 
-      <!-- Main & Token Buttons -->
+      <!-- 2. Dynamic Sections & System Highlights (Sign Up, Affiliate, User Profile, Tokens, Roadmap) -->
       <div id="homeButtonsArea"></div>
 
-      <!-- Horizontal 3-Per-Row Merged Social & Main Company Links with Official Logos -->
-      <div class="card" id="bottomLinksCard">
-        <span class="badge">Official Channels &amp; Company</span>
-        <h2 class="heading">Social Media &amp; Direct Company Access</h2>
+      <!-- 3. Support System (Gmail & Telegram Group — Empty Boxes Until Added in Admin) -->
+      <div class="card grad-card-4" id="supportSystemCard">
+        <span class="badge">Support System</span>
+        <h2 class="heading">Official Support Channels</h2>
+        <p class="desc">Connect with our support system via Gmail or Telegram Support Group once configured in Secret Control.</p>
+        <div class="support-grid">
+          <div class="support-box">
+            <div class="support-title">Support Gmail</div>
+            <div class="support-val" id="displaySupportGmail">Not configured yet</div>
+          </div>
+          <div class="support-box">
+            <div class="support-title">Support Telegram Group</div>
+            <div class="support-val" id="displaySupportTelegramGroup">Not configured yet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Custom Section (Always Appears Above Social Media Links) -->
+      <div class="card grad-card-3" id="customSectionCard" style="display: none;">
+        <span class="badge">Custom Section</span>
+        <h2 class="heading" id="customSectionHeading"></h2>
+        <div class="custom-box-display" id="customSectionDesc"></div>
+        <div class="btn-row-slim" id="customSectionBtnWrap" style="margin-top: 16px;"></div>
+      </div>
+
+      <!-- 5. Official Social Media, Telegram & Ecosystem Links -->
+      <div class="card grad-card-2" id="bottomLinksCard">
+        <span class="badge">Official Channels &amp; Ecosystem</span>
+        <h2 class="heading">Telegram, Social Media &amp; Official Hubs</h2>
         <p class="desc">
-          Tap any button below to open YouTube, Facebook, Twitter, Instagram, Discord, or our Main Company portal directly.
+          Tap any official button below to open Telegram, our web hubs, or social channels.
         </p>
         <div class="merged-links-grid" id="mergedLinksGrid"></div>
       </div>
     </section>
 
-    <!-- SECRET ADMIN VIEW (Opened via Menu Only) -->
+    <!-- SECRET ADMIN VIEW -->
     <section class="view" id="secretAdminView">
-      <!-- PIN Gate -->
-      <div class="card" id="pinGateCard">
+      <div class="card grad-card-1" id="pinGateCard">
         <span class="badge">Secret Access</span>
         <h2 class="heading">Enter Access PIN</h2>
         <div class="hint-box" id="pinGateHintBox"></div>
@@ -625,10 +729,8 @@
         <div class="msg-err" id="pinErrorMsg"></div>
       </div>
 
-      <!-- Unlocked Secret Controls -->
       <div id="adminUnlockedArea" style="display: none;">
-        <!-- PIN & Hint Settings -->
-        <div class="card">
+        <div class="card grad-card-2">
           <span class="badge">PIN &amp; Hint</span>
           <h2 class="heading">Change PIN &amp; Menu Hint</h2>
           <div class="field">
@@ -646,19 +748,19 @@
           <div class="msg-ok" id="pinChangeMsg"></div>
         </div>
 
-        <!-- Individual Save Button Next to Every Input Box -->
-        <div class="card">
+        <div class="card grad-card-1">
           <span class="badge">Individual Save Per Input</span>
-          <h2 class="heading">Edit Home Texts, Buttons &amp; Links</h2>
+          <h2 class="heading">Edit Home Texts, Custom Box, Support &amp; Links</h2>
           <p class="desc">
-            Every input box has its own <strong>Save</strong> button beside it. Clicking <strong>Save</strong> (or leaving the input box) updates the Home Page immediately.
+            Every input box has its own <strong>Save</strong> button beside it. Changes update the Home Page right away.
           </p>
 
+          <!-- Company & Home List -->
           <div class="admin-block">
-            <div class="admin-block-title">Company Name &amp; Home List</div>
+            <div class="admin-block-title">Company Name &amp; Project Contents List</div>
 
             <div class="field">
-              <label for="in_companyName">Company Name (Bold Multi-Color)</label>
+              <label for="in_companyName">Company Name</label>
               <div class="input-save-row">
                 <input type="text" id="in_companyName" data-key="companyName" />
                 <button type="button" class="single-save-btn" data-save-key="companyName">Save</button>
@@ -674,7 +776,7 @@
             </div>
 
             <div class="field">
-              <label for="in_listHeading">Home List Heading</label>
+              <label for="in_listHeading">List Heading</label>
               <div class="input-save-row">
                 <input type="text" id="in_listHeading" data-key="listHeading" />
                 <button type="button" class="single-save-btn" data-save-key="listHeading">Save</button>
@@ -682,7 +784,7 @@
             </div>
 
             <div class="field">
-              <label for="in_listIntro">Home List Description</label>
+              <label for="in_listIntro">List Description</label>
               <div class="input-save-row">
                 <input type="text" id="in_listIntro" data-key="listIntro" />
                 <button type="button" class="single-save-btn" data-save-key="listIntro">Save</button>
@@ -690,10 +792,68 @@
             </div>
 
             <div class="field">
-              <label for="in_listLines">Home List Items (One item per line)</label>
+              <label for="in_listLines">Project Contents &amp; Upcoming Future Features (One item per line)</label>
               <div class="input-save-row">
                 <textarea id="in_listLines" data-key="listLines"></textarea>
                 <button type="button" class="single-save-btn" data-save-key="listLines">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support System Inputs (Empty by Default) -->
+          <div class="admin-block">
+            <div class="admin-block-title">Support System (Gmail &amp; Telegram Group)</div>
+
+            <div class="field">
+              <label for="in_supportGmail">Support Gmail Address</label>
+              <div class="input-save-row">
+                <input type="text" id="in_supportGmail" data-key="supportGmail" placeholder="Leave empty for now" />
+                <button type="button" class="single-save-btn" data-save-key="supportGmail">Save</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="in_supportTelegramGroup">Support Telegram Group Link</label>
+              <div class="input-save-row">
+                <input type="text" id="in_supportTelegramGroup" data-key="supportTelegramGroup" placeholder="Leave empty for now" />
+                <button type="button" class="single-save-btn" data-save-key="supportTelegramGroup">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Section Inputs (Shown Above Social Links When Added) -->
+          <div class="admin-block">
+            <div class="admin-block-title">Custom Section (Appears Above Social Links)</div>
+
+            <div class="field">
+              <label for="in_customHeading">Custom Heading</label>
+              <div class="input-save-row">
+                <input type="text" id="in_customHeading" data-key="customHeading" placeholder="Optional custom title" />
+                <button type="button" class="single-save-btn" data-save-key="customHeading">Save</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="in_customDesc">Custom Description Box</label>
+              <div class="input-save-row">
+                <textarea id="in_customDesc" data-key="customDesc" placeholder="Write custom announcement or details..."></textarea>
+                <button type="button" class="single-save-btn" data-save-key="customDesc">Save</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="in_customBtnLabel">Custom Button Text</label>
+              <div class="input-save-row">
+                <input type="text" id="in_customBtnLabel" data-key="customBtnLabel" placeholder="e.g. Explore Update" />
+                <button type="button" class="single-save-btn" data-save-key="customBtnLabel">Save</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="in_customBtnUrl">Custom Button Link URL</label>
+              <div class="input-save-row">
+                <input type="text" id="in_customBtnUrl" data-key="customBtnUrl" placeholder="https://..." />
+                <button type="button" class="single-save-btn" data-save-key="customBtnUrl">Save</button>
               </div>
             </div>
           </div>
@@ -709,139 +869,128 @@
   </main>
 
   <script>
-    const DATA_KEY = "mgsml_sky_logo_portal_v1";
+    const DATA_KEY = "mgsml_sky_portal_v2";
     const PIN_KEY = "mgsml_secret_pin_v1";
     const HINT_KEY = "mgsml_secret_hint_v1";
     const DEFAULT_PIN = "1234";
     const DEFAULT_HINT = "Hint: Authorized access only • Default PIN is 1234";
 
-    const palette = [
-      "#38bdf8",
-      "#2dd4bf",
-      "#facc15",
-      "#f472b6",
-      "#4ade80",
-      "#c084fc",
-      "#fb923c",
-      "#f87171"
-    ];
+    const palette = ["#38bdf8", "#2dd4bf", "#facc15", "#f472b6", "#4ade80", "#c084fc", "#fb923c", "#f87171"];
 
-    const socialSvgIcons = {
-      youtube: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
-      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`,
-      twitter: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
-      instagram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`,
-      discord: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>`,
-      company_main: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+    const svgIcons = {
+      telegram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1C0 18.1 4.4 23.1 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg>`,
+      twitter: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2 5.4-6.2zm-1.2 17.5h1.8L7.1 4.3H5.1l11.9 15.5z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-3.2 1.7-4.8 4.9-4.9 1.3-.1 1.6-.1 4.9-.1zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>`,
+      discord: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9a13.7 13.7 0 0 0-.6 1.2 18.3 18.3 0 0 0-5.5 0 13.7 13.7 0 0 0-.6-1.2A19.7 19.7 0 0 0 3.8 4.4C.6 9.1-.3 13.6.1 18.1a20 20 0 0 0 6 3 15 15 0 0 0 1.2-2c-.7-.3-1.3-.6-1.9-.9l.5-.4a14.2 14.2 0 0 0 12.1 0l.5.4c-.6.3-1.2.6-1.9.9.3.7.7 1.4 1.2 2a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4S9.2 15.3 8 15.3zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>`,
+      company_main: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
     };
 
     const defaultData = {
       companyName: "MGSML SKY PROJECT",
-      subtitle: "Digital Ecosystem, Mining Tokens, Community & Direct Company Access",
-      listHeading: "Project Contents List",
-      listIntro: "Everything organized on the Home Page:",
+      subtitle: "Global Digital Ecosystem • Mining Tokens (Dec 25, 2026 Launch) • Future Roadmap",
+      listHeading: "Project Contents & Upcoming Future Features",
+      listIntro: "Active foundation today and upcoming future features across our platform:",
       listLines: [
-        "Company Overview — Identity, studio background, and platform mission",
-        "Mining Tokens — Sky Token, Bullish Token, and Joker Token",
-        "Future Vision & Chat Club — Roadmap targets, community chat, and FAQ",
-        "Social & Direct Company Links — YouTube, Facebook, Twitter, Instagram, Discord & Company Site"
+        "Active Core Tokens — Sky Token, Bullish Token & Joker Token (Token Launch: December 25, 2026)",
+        "Sign Up / Account Access — Upcoming Future Feature",
+        "User Profile — Upcoming Future Feature",
+        "Affiliate — Upcoming Future Feature",
+        "MGSML Games Hub — Upcoming Future Feature",
+        "Dashboard Home — Upcoming Future Feature",
+        "Social Club (iLook) — Upcoming Future Feature",
+        "Chart Club / Chat Club — Upcoming Future Feature",
+        "Mini Sky Exchange — Upcoming Future Feature",
+        "Free Mining — Upcoming Future Feature",
+        "Ads & Tasks — Upcoming Future Feature",
+        "Sky Games — Upcoming Future Feature",
+        "MGSML Shopping Store — Upcoming Future Feature",
+        "Digital Products — Upcoming Future Feature",
+        "Shareholders — Upcoming Future Feature",
+        "Broadcast — Upcoming Future Feature",
+        "Enter Home / Inter Home — Upcoming Future Feature"
       ].join("\n"),
+      supportGmail: "",
+      supportTelegramGroup: "",
+      customHeading: "",
+      customDesc: "",
+      customBtnLabel: "",
+      customBtnUrl: "",
       buttons: [
         {
-          id: "btn_company",
-          heading: "Company Overview",
-          aboveText: "This button shows the company profile, identity, and platform purpose.",
-          buttonLabel: "Company Overview",
-          belowInputText: "MGSML SKY PROJECT (under MexGrid App Studio) unites organized platform modules, community spaces, and clear project details.",
-          subOptions: []
-        },
-        {
-          id: "btn_mining_tokens",
-          heading: "Mining & Token Options",
-          aboveText: "Select a token button below to view details for Sky Token, Bullish Token, or Joker Token.",
-          buttonLabel: "All Tokens",
-          belowInputText: "Our mining and token ecosystem features Sky Token, Bullish Token, and Joker Token. Tap any token button below.",
+          id: "btn_system_features",
+          gradClass: "grad-card-2",
+          heading: "Account, User Profile & Affiliate System",
+          aboveText: "Explore our planned account, profile, and affiliate capabilities featured in our system announcements.",
+          buttonLabel: "System Overview",
+          belowInputText: "Our system architecture covers Sign Up flow, User Profile management, and Affiliate participation as upcoming future features alongside our growing ecosystem.",
           subOptions: [
             {
-              label: "Sky Token",
-              text: "Sky Token: Core ecosystem token concept and mining module with phased development plans."
+              label: "Sign Up",
+              text: "Sign Up (Upcoming Future Feature): Planned user onboarding flow to join our expanding ecosystem across Web, Telegram, and Android."
             },
             {
-              label: "Bullish Token",
-              text: "Bullish Token: Community growth and engagement token option within the ecosystem."
+              label: "User Profile",
+              text: "User Profile (Upcoming Future Feature): Planned profile hub for account preferences, activity overview, and ecosystem updates."
             },
             {
-              label: "Joker Token",
-              text: "Joker Token: Special event, campaign, and interactive utility token option."
+              label: "Affiliate",
+              text: "Affiliate (Upcoming Future Feature): Planned community referral and affiliate structure for future ecosystem growth."
             }
           ]
         },
         {
-          id: "btn_vision_chat",
-          heading: "Future Vision, Social & Chat Club",
-          aboveText: "This button covers our future exchange roadmap, social media updates, and chat club rooms.",
-          buttonLabel: "Vision & Chat Club",
-          belowInputText: "Future Exchange Roadmap: Listing goals depend on technical readiness, compliance, liquidity, and exchange approval—not guarantees.\n\nSocial & Chat Club: Community posts, chat rooms, music/hangout spaces, and respectful safety guidelines.",
-          subOptions: []
+          id: "btn_mining_tokens",
+          gradClass: "grad-card-3",
+          heading: "Core Tokens & December 25, 2026 Launch",
+          aboveText: "View details for Sky Token, Bullish Token, and Joker Token ahead of our December 25, 2026 token launch.",
+          buttonLabel: "All Core Tokens",
+          belowInputText: "Our core ecosystem tokens are Sky Token, Bullish Token, and Joker Token, with our official token launch scheduled for December 25, 2026.",
+          subOptions: [
+            {
+              label: "Sky Token",
+              text: "Sky Token: Core ecosystem token concept within MGSML SKY PROJECT."
+            },
+            {
+              label: "Bullish Token",
+              text: "Bullish Token: Community growth and engagement token within MGSML SKY PROJECT."
+            },
+            {
+              label: "Joker Token",
+              text: "Joker Token: Interactive utility and campaign token within MGSML SKY PROJECT."
+            }
+          ]
+        },
+        {
+          id: "btn_future_roadmap",
+          gradClass: "grad-card-5",
+          heading: "Upcoming Future Features Roadmap",
+          aboveText: "All modules below are planned Upcoming Future Features for phased rollout:",
+          buttonLabel: "View Future Roadmap",
+          belowInputText: "Upcoming Future Features: MGSML Games Hub, Dashboard Home, Social Club (iLook), Chart Club / Chat Club, Mini Sky Exchange, Free Mining, Ads & Tasks, Sky Games, MGSML Shopping Store, Digital Products, Shareholders, Broadcast, and Enter Home / Inter Home."
         }
       ],
       socialLinks: [
-        {
-          key: "youtube",
-          name: "YouTube",
-          color: "#dc2626",
-          url: "https://youtube.com"
-        },
-        {
-          key: "facebook",
-          name: "Facebook",
-          color: "#1877f2",
-          url: "https://facebook.com"
-        },
-        {
-          key: "twitter",
-          name: "Twitter",
-          color: "#0f172a",
-          url: "https://x.com"
-        },
-        {
-          key: "instagram",
-          name: "Instagram",
-          color: "#c026d3",
-          url: "https://instagram.com"
-        },
-        {
-          key: "discord",
-          name: "Discord",
-          color: "#4f46e5",
-          url: "https://discord.com"
-        },
-        {
-          key: "company_main",
-          name: "Main Company",
-          color: "#0d9488",
-          url: "https://example.com"
-        }
+        { key: "telegram", name: "Telegram Bot", color: "linear-gradient(135deg, #0284c7, #0369a1)", url: "https://t.me/mgsml_sky_official_bot" },
+        { key: "telegram", name: "Telegram Channel", color: "linear-gradient(135deg, #0ea5e9, #0d9488)", url: "https://t.me/mgsml_sky_videos" },
+        { key: "company_main", name: "Google Sites Hub", color: "linear-gradient(135deg, #0d9488, #0f766e)", url: "https://sites.google.com/view/mgsmlskyprojectofficialhub/home" },
+        { key: "company_main", name: "Blogger News", color: "linear-gradient(135deg, #d97706, #b45309)", url: "https://mgsmlskyproject.blogspot.com/" },
+        { key: "company_main", name: "GitHub Portal", color: "linear-gradient(135deg, #334155, #1e293b)", url: "https://gourab127.github.io/Mgsml-Sky-Project-website/" },
+        { key: "youtube", name: "YouTube", color: "linear-gradient(135deg, #dc2626, #991b1b)", url: "https://youtube.com" },
+        { key: "facebook", name: "Facebook", color: "linear-gradient(135deg, #1877f2, #1d4ed8)", url: "https://facebook.com" },
+        { key: "twitter", name: "Twitter / X", color: "linear-gradient(135deg, #1e293b, #0f172a)", url: "https://x.com" },
+        { key: "instagram", name: "Instagram", color: "linear-gradient(135deg, #db2777, #9333ea)", url: "https://instagram.com" },
+        { key: "discord", name: "Discord", color: "linear-gradient(135deg, #4f46e5, #3730a3)", url: "https://discord.com" }
       ]
     };
 
     let isAdminUnlocked = false;
 
-    function getPin() {
-      return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
-    }
-
-    function setPin(pin) {
-      localStorage.setItem(PIN_KEY, pin);
-    }
-
-    function getHint() {
-      return localStorage.getItem(HINT_KEY) || DEFAULT_HINT;
-    }
-
-    function setHint(hint) {
-      localStorage.setItem(HINT_KEY, hint);
-    }
+    function getPin() { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; }
+    function setPin(pin) { localStorage.setItem(PIN_KEY, pin); }
+    function getHint() { return localStorage.getItem(HINT_KEY) || DEFAULT_HINT; }
+    function setHint(hint) { localStorage.setItem(HINT_KEY, hint); }
 
     function applyHintUI() {
       const h = getHint();
@@ -859,12 +1008,8 @@
         return {
           ...structuredClone(defaultData),
           ...parsed,
-          buttons: Array.isArray(parsed.buttons) && parsed.buttons.length
-            ? parsed.buttons
-            : structuredClone(defaultData.buttons),
-          socialLinks: Array.isArray(parsed.socialLinks) && parsed.socialLinks.length
-            ? parsed.socialLinks
-            : structuredClone(defaultData.socialLinks)
+          buttons: Array.isArray(parsed.buttons) && parsed.buttons.length ? parsed.buttons : structuredClone(defaultData.buttons),
+          socialLinks: Array.isArray(parsed.socialLinks) && parsed.socialLinks.length ? parsed.socialLinks : structuredClone(defaultData.socialLinks)
         };
       } catch (e) {
         return structuredClone(defaultData);
@@ -873,6 +1018,13 @@
 
     function saveData(data) {
       localStorage.setItem(DATA_KEY, JSON.stringify(data));
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = (url || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "https://" + trimmed;
     }
 
     function renderColorfulName(nameText) {
@@ -896,11 +1048,55 @@
       });
     }
 
-    function sanitizeUrl(url) {
-      const trimmed = (url || "").trim();
-      if (!trimmed) return "#";
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return "https://" + trimmed;
+    function renderSupportAndCustom(data) {
+      const gmailVal = (data.supportGmail || "").trim();
+      const tgGroupVal = (data.supportTelegramGroup || "").trim();
+
+      const gmailEl = document.getElementById("displaySupportGmail");
+      if (gmailVal) {
+        gmailEl.innerHTML = `<a href="mailto:${esc(gmailVal)}" style="color:#7dd3fc;font-weight:800;text-decoration:none;">${esc(gmailVal)}</a>`;
+      } else {
+        gmailEl.textContent = "Empty slot — add Support Gmail in Secret Control";
+      }
+
+      const tgEl = document.getElementById("displaySupportTelegramGroup");
+      if (tgGroupVal) {
+        const safeTg = sanitizeUrl(tgGroupVal);
+        tgEl.innerHTML = `<a href="${esc(safeTg)}" target="_blank" rel="noopener noreferrer" style="color:#5eead4;font-weight:800;text-decoration:none;">${esc(safeTg)}</a>`;
+      } else {
+        tgEl.textContent = "Empty slot — add Support Telegram Group link in Secret Control";
+      }
+
+      const cHeading = (data.customHeading || "").trim();
+      const cDesc = (data.customDesc || "").trim();
+      const cBtnLabel = (data.customBtnLabel || "").trim();
+      const cBtnUrl = sanitizeUrl(data.customBtnUrl);
+
+      const customCard = document.getElementById("customSectionCard");
+      const hasCustom = Boolean(cHeading || cDesc || (cBtnLabel && cBtnUrl));
+
+      if (!hasCustom) {
+        customCard.style.display = "none";
+        return;
+      }
+
+      customCard.style.display = "block";
+      document.getElementById("customSectionHeading").textContent = cHeading || "Featured Update";
+      const descEl = document.getElementById("customSectionDesc");
+      descEl.textContent = cDesc;
+      descEl.style.display = cDesc ? "block" : "none";
+
+      const btnWrap = document.getElementById("customSectionBtnWrap");
+      btnWrap.innerHTML = "";
+      if (cBtnLabel && cBtnUrl) {
+        const linkBtn = document.createElement("a");
+        linkBtn.className = "main-btn";
+        linkBtn.href = cBtnUrl;
+        linkBtn.target = "_blank";
+        linkBtn.rel = "noopener noreferrer";
+        linkBtn.textContent = cBtnLabel;
+        btnWrap.appendChild(linkBtn);
+      }
     }
 
     function renderMergedSocialLinks(links) {
@@ -908,17 +1104,16 @@
       grid.innerHTML = "";
 
       links.forEach((item) => {
-        const safeHref = sanitizeUrl(item.url);
         const a = document.createElement("a");
         a.className = "merged-link-btn";
-        a.href = safeHref;
+        a.href = sanitizeUrl(item.url) || "#";
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.style.background = item.color || "#0f766e";
+        a.style.background = item.color || "linear-gradient(135deg, #0284c7, #0d9488)";
 
         const iconSpan = document.createElement("span");
         iconSpan.className = "soc-svg-wrap";
-        iconSpan.innerHTML = socialSvgIcons[item.key] || socialSvgIcons.company_main;
+        iconSpan.innerHTML = svgIcons[item.key] || svgIcons.company_main;
 
         const textSpan = document.createElement("span");
         textSpan.textContent = item.name;
@@ -930,7 +1125,7 @@
     }
 
     function renderHome(data) {
-      document.title = `${data.companyName} — Home`;
+      document.title = `${data.companyName} — Official Portal`;
       renderColorfulName(data.companyName);
       document.getElementById("brandSubtitleDisplay").textContent = data.subtitle;
       document.getElementById("homeListHeading").textContent = data.listHeading;
@@ -944,16 +1139,27 @@
         .filter(Boolean)
         .forEach((line) => {
           const li = document.createElement("li");
-          li.textContent = line;
+          const marker = "— Upcoming Future Feature";
+          if (line.includes(marker)) {
+            const parts = line.split(marker);
+            li.appendChild(document.createTextNode(parts[0]));
+            const badge = document.createElement("span");
+            badge.className = "upcoming-tag";
+            badge.textContent = "Upcoming Future Feature";
+            li.appendChild(badge);
+            if (parts[1]) li.appendChild(document.createTextNode(parts[1]));
+          } else {
+            li.textContent = line;
+          }
           ul.appendChild(li);
         });
 
       const area = document.getElementById("homeButtonsArea");
       area.innerHTML = "";
 
-      data.buttons.forEach((b) => {
+      data.buttons.forEach((b, idx) => {
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = `card ${b.gradClass || (idx % 2 === 0 ? "grad-card-2" : "grad-card-3")}`;
 
         const h2 = document.createElement("h2");
         h2.className = "heading";
@@ -990,13 +1196,13 @@
         group.appendChild(mainBtn);
 
         if (Array.isArray(b.subOptions)) {
-          b.subOptions.forEach((opt, idx) => {
+          b.subOptions.forEach((opt, oIdx) => {
             const subBtn = document.createElement("button");
             subBtn.type = "button";
             subBtn.className = "sub-btn";
             subBtn.textContent = opt.label;
             subBtn.addEventListener("click", () => {
-              const key = `sub_${idx}`;
+              const key = `sub_${oIdx}`;
               const same = outBox.classList.contains("open") && outBox.dataset.active === key;
               group.querySelectorAll(".sub-btn").forEach((sb) => sb.classList.remove("active"));
               if (same) {
@@ -1020,6 +1226,7 @@
         area.appendChild(card);
       });
 
+      renderSupportAndCustom(data);
       renderMergedSocialLinks(data.socialLinks);
     }
 
@@ -1037,6 +1244,12 @@
       document.getElementById("in_listHeading").value = data.listHeading;
       document.getElementById("in_listIntro").value = data.listIntro;
       document.getElementById("in_listLines").value = data.listLines;
+      document.getElementById("in_supportGmail").value = data.supportGmail || "";
+      document.getElementById("in_supportTelegramGroup").value = data.supportTelegramGroup || "";
+      document.getElementById("in_customHeading").value = data.customHeading || "";
+      document.getElementById("in_customDesc").value = data.customDesc || "";
+      document.getElementById("in_customBtnLabel").value = data.customBtnLabel || "";
+      document.getElementById("in_customBtnUrl").value = data.customBtnUrl || "";
 
       const editors = document.getElementById("adminButtonsEditors");
       editors.innerHTML = "";
@@ -1052,7 +1265,7 @@
             const txtKey = `subText:${bIdx}:${oIdx}`;
             subsHtml += `
               <div class="field">
-                <label>Token / Option ${oIdx + 1} Button Name</label>
+                <label>Option ${oIdx + 1} Button Name</label>
                 <div class="input-save-row">
                   <input type="text" data-key="${lblKey}" value="${esc(opt.label)}" />
                   <button type="button" class="single-save-btn" data-save-key="${lblKey}">Save</button>
@@ -1106,7 +1319,6 @@
           </div>
           ${subsHtml}
         `;
-
         editors.appendChild(block);
       });
 
@@ -1115,7 +1327,7 @@
 
       const socialBlock = document.createElement("div");
       socialBlock.className = "admin-block";
-      socialBlock.innerHTML = `<div class="admin-block-title">Social Media &amp; Main Company Links (3 Per Row)</div>`;
+      socialBlock.innerHTML = `<div class="admin-block-title">Official Links (Telegram, Hubs &amp; Social)</div>`;
 
       data.socialLinks.forEach((item, sIdx) => {
         const sKey = `socialUrl:${sIdx}`;
@@ -1142,17 +1354,18 @@
       const data = loadData();
       const val = inputEl.value;
 
-      if (key === "companyName") {
-        data.companyName = val.trim() || defaultData.companyName;
-      } else if (key === "subtitle") {
-        data.subtitle = val;
-      } else if (key === "listHeading") {
-        data.listHeading = val;
-      } else if (key === "listIntro") {
-        data.listIntro = val;
-      } else if (key === "listLines") {
-        data.listLines = val;
-      } else if (key.startsWith("btnHeading:")) {
+      if (key === "companyName") data.companyName = val.trim() || defaultData.companyName;
+      else if (key === "subtitle") data.subtitle = val;
+      else if (key === "listHeading") data.listHeading = val;
+      else if (key === "listIntro") data.listIntro = val;
+      else if (key === "listLines") data.listLines = val;
+      else if (key === "supportGmail") data.supportGmail = val.trim();
+      else if (key === "supportTelegramGroup") data.supportTelegramGroup = val.trim();
+      else if (key === "customHeading") data.customHeading = val;
+      else if (key === "customDesc") data.customDesc = val;
+      else if (key === "customBtnLabel") data.customBtnLabel = val;
+      else if (key === "customBtnUrl") data.customBtnUrl = val.trim();
+      else if (key.startsWith("btnHeading:")) {
         const idx = Number(key.split(":")[1]);
         if (data.buttons[idx]) data.buttons[idx].heading = val;
       } else if (key.startsWith("btnAbove:")) {
@@ -1166,19 +1379,13 @@
         if (data.buttons[idx]) data.buttons[idx].belowInputText = val;
       } else if (key.startsWith("subLabel:")) {
         const [, bIdx, oIdx] = key.split(":").map(Number);
-        if (data.buttons[bIdx]?.subOptions?.[oIdx]) {
-          data.buttons[bIdx].subOptions[oIdx].label = val;
-        }
+        if (data.buttons[bIdx]?.subOptions?.[oIdx]) data.buttons[bIdx].subOptions[oIdx].label = val;
       } else if (key.startsWith("subText:")) {
         const [, bIdx, oIdx] = key.split(":").map(Number);
-        if (data.buttons[bIdx]?.subOptions?.[oIdx]) {
-          data.buttons[bIdx].subOptions[oIdx].text = val;
-        }
+        if (data.buttons[bIdx]?.subOptions?.[oIdx]) data.buttons[bIdx].subOptions[oIdx].text = val;
       } else if (key.startsWith("socialUrl:")) {
         const sIdx = Number(key.split(":")[1]);
-        if (data.socialLinks[sIdx]) {
-          data.socialLinks[sIdx].url = val.trim();
-        }
+        if (data.socialLinks[sIdx]) data.socialLinks[sIdx].url = val.trim();
       }
 
       saveData(data);
@@ -1188,18 +1395,14 @@
 
     function bindSingleSavesAndBlur() {
       document.querySelectorAll(".single-save-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applySingleKey(btn.dataset.saveKey);
-        });
+        btn.addEventListener("click", () => applySingleKey(btn.dataset.saveKey));
       });
-
       document.querySelectorAll("#adminUnlockedArea [data-key]").forEach((inp) => {
         inp.addEventListener("blur", () => applySingleKey(inp.dataset.key));
         inp.addEventListener("change", () => applySingleKey(inp.dataset.key));
       });
     }
 
-    // Drawer & View Switch
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("backdrop");
     document.getElementById("menuBtn").addEventListener("click", () => {
@@ -1218,9 +1421,7 @@
       document.querySelectorAll(".view").forEach((v) => {
         v.classList.toggle("active", v.id === viewName);
       });
-      if (viewName === "secretAdminView") {
-        syncPinGateUI();
-      }
+      if (viewName === "secretAdminView") syncPinGateUI();
       drawer.classList.remove("open");
       backdrop.classList.remove("open");
     }
@@ -1232,9 +1433,7 @@
       applyHintUI();
       document.getElementById("pinGateCard").style.display = isAdminUnlocked ? "none" : "block";
       document.getElementById("adminUnlockedArea").style.display = isAdminUnlocked ? "block" : "none";
-      if (isAdminUnlocked) {
-        renderAdminInputs(loadData());
-      }
+      if (isAdminUnlocked) renderAdminInputs(loadData());
     }
 
     document.getElementById("unlockAdminBtn").addEventListener("click", () => {
@@ -1265,12 +1464,9 @@
         document.getElementById("newPinInput").value = "";
       }
 
-      if (newHint) {
-        setHint(newHint);
-      }
-
+      if (newHint) setHint(newHint);
       applyHintUI();
-      msgEl.style.color = "#22c55e";
+      msgEl.style.color = "#4ade80";
       msgEl.textContent = "✓ Security settings updated.";
     });
 
@@ -1287,7 +1483,6 @@
       document.getElementById("liveSaveStatus").textContent = "↺ Reset to default.";
     });
 
-    // Init
     applyHintUI();
     renderHome(loadData());
   </script>
