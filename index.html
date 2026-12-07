@@ -4,7 +4,7 @@
   <meta name="google-site-verification" content="l7UvEU74zeoHlvNSO_pc98TM0BWohfr8YFgR8cLfo94" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MGSML SKY PROJECT — Official Portal</title>
+  <title>MGSML SKY PROJECT — Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -656,7 +656,7 @@
   <!-- Header -->
   <header>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-    <span class="header-tag">MGSML SKY PROJECT • OFFICIAL PORTAL</span>
+    <span class="header-tag">OFFICIAL PROJECT PORTAL</span>
   </header>
 
   <!-- Slide Drawer -->
@@ -686,15 +686,15 @@
 
     <!-- HOME VIEW -->
     <section class="view active" id="homeView">
-      <!-- 1. Project Contents & LIVE / Upcoming Status List -->
+      <!-- 1. Project Contents List -->
       <div class="card grad-card-1">
-        <span class="badge">Project Contents &amp; Live / Upcoming Status</span>
+        <span class="badge">Project Contents</span>
         <h1 class="heading" id="homeListHeading"></h1>
         <p class="desc" id="homeListIntro"></p>
         <ul class="home-list" id="homeListItems"></ul>
       </div>
 
-      <!-- 2. Dynamic Sections (LIVE Sign Up, 3 Mining Tokens, User Profile, Affiliate & Upcoming Roadmap) -->
+      <!-- 2. Dynamic Sections (Company Overview, Mining & Token Options, Future Vision/Social/Chat Club, LIVE Systems & Upcoming Roadmap) -->
       <div id="homeButtonsArea"></div>
 
       <!-- 3. Support System (Gmail & Telegram Group — Empty Boxes Until Added in Admin) -->
@@ -722,12 +722,12 @@
         <div class="btn-row-slim" id="customSectionBtnWrap" style="margin-top: 16px;"></div>
       </div>
 
-      <!-- 5. Official Social Media, Telegram & Ecosystem Links -->
+      <!-- 5. Official Channels, Social Media & Direct Company Access -->
       <div class="card grad-card-2" id="bottomLinksCard">
-        <span class="badge">Official Channels &amp; Ecosystem</span>
-        <h2 class="heading">Telegram, Social Media &amp; Official Hubs</h2>
+        <span class="badge">Official Channels &amp; Company</span>
+        <h2 class="heading">Social Media &amp; Direct Company Access</h2>
         <p class="desc">
-          Tap any official button below to open Telegram, our web hubs, or social channels.
+          Tap any button below to open Telegram, YouTube, Facebook, Twitter, Instagram, Discord, or our Official Company hubs directly.
         </p>
         <div class="merged-links-grid" id="mergedLinksGrid"></div>
       </div>
@@ -775,10 +775,10 @@
 
           <!-- Company & Home List -->
           <div class="admin-block">
-            <div class="admin-block-title">Company Name &amp; Project Contents List (Use " | LIVE " or " | Upcoming ")</div>
+            <div class="admin-block-title">Company Name &amp; Home List (Use " | LIVE " or " | Upcoming ")</div>
 
             <div class="field">
-              <label for="in_companyName">Company Name</label>
+              <label for="in_companyName">Company Name (Bold Multi-Color)</label>
               <div class="input-save-row">
                 <input type="text" id="in_companyName" data-key="companyName" />
                 <button type="button" class="single-save-btn" data-save-key="companyName">Save</button>
@@ -794,7 +794,7 @@
             </div>
 
             <div class="field">
-              <label for="in_listHeading">List Heading</label>
+              <label for="in_listHeading">Home List Heading</label>
               <div class="input-save-row">
                 <input type="text" id="in_listHeading" data-key="listHeading" />
                 <button type="button" class="single-save-btn" data-save-key="listHeading">Save</button>
@@ -802,7 +802,7 @@
             </div>
 
             <div class="field">
-              <label for="in_listIntro">List Description</label>
+              <label for="in_listIntro">Home List Description</label>
               <div class="input-save-row">
                 <input type="text" id="in_listIntro" data-key="listIntro" />
                 <button type="button" class="single-save-btn" data-save-key="listIntro">Save</button>
@@ -810,7 +810,7 @@
             </div>
 
             <div class="field">
-              <label for="in_listLines">List Items (One per line, e.g. "Sign Up | LIVE" or "MGSML Games Hub | Upcoming")</label>
+              <label for="in_listLines">Home List Items (One item per line)</label>
               <div class="input-save-row">
                 <textarea id="in_listLines" data-key="listLines"></textarea>
                 <button type="button" class="single-save-btn" data-save-key="listLines">Save</button>
@@ -903,7 +903,7 @@
   </main>
 
   <script>
-    const DATA_KEY = "mgsml_sky_portal_v3";
+    const DATA_KEY = "mgsml_sky_portal_v5";
     const PIN_KEY = "mgsml_secret_pin_v1";
     const HINT_KEY = "mgsml_secret_hint_v1";
     const DEFAULT_PIN = "1234";
@@ -923,14 +923,15 @@
 
     const defaultData = {
       companyName: "MGSML SKY PROJECT",
-      subtitle: "Global Digital Ecosystem • Live Tokens & Mining • Dec 25, 2026 Launch • Future Roadmap",
-      listHeading: "Project Contents & Live / Upcoming Modules",
-      listIntro: "Currently LIVE systems and Upcoming modules across our ecosystem:",
+      subtitle: "Digital Ecosystem, Mining Tokens, Community & Direct Company Access",
+      listHeading: "Project Contents List",
+      listIntro: "Everything organized on the Home Page:",
       listLines: [
+        "Company Overview — Identity, studio background, and platform mission | LIVE",
+        "Mining Tokens — Sky Token, Bullish Token, and Joker Token | LIVE",
+        "Future Vision & Chat Club — Roadmap targets, community chat, and FAQ | Upcoming",
+        "Social & Direct Company Links — YouTube, Facebook, Twitter, Instagram, Discord & Company Site | LIVE",
         "Sign Up System | LIVE",
-        "Sky Token Mining (3-Token Mining Ecosystem) | LIVE",
-        "Bullish Token Mining (3-Token Mining Ecosystem) | LIVE",
-        "Joker Token Mining (3-Token Mining Ecosystem) | LIVE",
         "User Profile | LIVE",
         "Affiliate | LIVE",
         "MGSML Games Hub | Upcoming",
@@ -957,20 +958,51 @@
       customBtnUrl: "",
       buttons: [
         {
-          id: "btn_live_core",
+          id: "btn_company_overview",
+          gradClass: "grad-card-1",
+          heading: "Company Overview",
+          aboveText: "This button shows the company profile, identity, and platform purpose.",
+          buttonLabel: "Company Overview",
+          belowInputText: "MGSML SKY PROJECT (under MexGrid App Studio) unites organized platform modules, community spaces, and clear project details across Web, Telegram, and Android.",
+          subOptions: []
+        },
+        {
+          id: "btn_mining_tokens",
           gradClass: "grad-card-2",
+          heading: "Mining & Token Options",
+          aboveText: "Select a token button below to view details for Sky Token, Bullish Token, or Joker Token (Token Launch: December 25, 2026).",
+          buttonLabel: "All Tokens",
+          belowInputText: "Our mining and token ecosystem features Sky Token, Bullish Token, and Joker Token ahead of our December 25, 2026 launch. Tap any token button below.",
+          subOptions: [
+            {
+              label: "Sky Token (LIVE)",
+              text: "Sky Token (LIVE): Core ecosystem token concept and active mining module with phased development plans."
+            },
+            {
+              label: "Bullish Token (LIVE)",
+              text: "Bullish Token (LIVE): Community growth and engagement token option within the ecosystem."
+            },
+            {
+              label: "Joker Token (LIVE)",
+              text: "Joker Token (LIVE): Special event, campaign, and interactive utility token option."
+            }
+          ]
+        },
+        {
+          id: "btn_live_systems",
+          gradClass: "grad-card-3",
           heading: "Currently LIVE Systems: Sign Up, User Profile & Affiliate",
-          aboveText: "These core account and community modules are currently LIVE in our system:",
+          aboveText: "Explore our active account, profile, and affiliate modules:",
           buttonLabel: "All LIVE Systems",
-          belowInputText: "Currently LIVE: Sign Up, User Profile, and Affiliate are active in our ecosystem alongside our live token mining.",
+          belowInputText: "Currently LIVE: Sign Up, User Profile, and Affiliate are active in our ecosystem alongside our 3 live mining tokens.",
           subOptions: [
             {
               label: "Sign Up (LIVE)",
-              text: "Sign Up (LIVE): Active user registration flow available in our system."
+              text: "Sign Up (LIVE): Active user onboarding flow across our ecosystem."
             },
             {
               label: "User Profile (LIVE)",
-              text: "User Profile (LIVE): Active profile module for user account details and ecosystem activity."
+              text: "User Profile (LIVE): Active user profile and account hub."
             },
             {
               label: "Affiliate (LIVE)",
@@ -979,45 +1011,32 @@
           ]
         },
         {
-          id: "btn_live_mining",
-          gradClass: "grad-card-3",
-          heading: "3 Types of Live Token Mining (Dec 25, 2026 Launch)",
-          aboveText: "Our three mining tokens are LIVE ahead of our December 25, 2026 token launch:",
-          buttonLabel: "All 3 Live Mining Tokens",
-          belowInputText: "Active Mining Tokens (LIVE): Sky Token, Bullish Token, and Joker Token — official token launch scheduled for December 25, 2026.",
-          subOptions: [
-            {
-              label: "Sky Token (LIVE)",
-              text: "Sky Token (LIVE): Active mining token in MGSML SKY PROJECT."
-            },
-            {
-              label: "Bullish Token (LIVE)",
-              text: "Bullish Token (LIVE): Active mining token in MGSML SKY PROJECT."
-            },
-            {
-              label: "Joker Token (LIVE)",
-              text: "Joker Token (LIVE): Active mining token in MGSML SKY PROJECT."
-            }
-          ]
+          id: "btn_vision_chat",
+          gradClass: "grad-card-4",
+          heading: "Future Vision, Social & Chat Club",
+          aboveText: "This button covers our future exchange roadmap, roadmap targets, social media updates, chat club rooms, and FAQ.",
+          buttonLabel: "Vision & Chat Club",
+          belowInputText: "Future Exchange Roadmap & Targets: Listing goals and roadmap milestones depend on technical readiness, compliance, liquidity, and exchange approval—not guarantees.\n\nSocial & Chat Club: Community posts, chat rooms, music/hangout spaces, and respectful safety guidelines.\n\nFAQ: Core mining tokens (Sky Token, Bullish Token, Joker Token) target launch on December 25, 2026; upcoming modules roll out in phases.",
+          subOptions: []
         },
         {
           id: "btn_upcoming_roadmap",
           gradClass: "grad-card-5",
-          heading: "Upcoming Modules & Future Roadmap",
+          heading: "Upcoming Future Modules",
           aboveText: "Planned modules scheduled for future phased rollout:",
           buttonLabel: "View Upcoming Modules",
-          belowInputText: "Upcoming Modules: MGSML Games Hub, Dashboard Home, Social Club (iLook), Chart Club / Chat Club, Mini Sky Exchange, Free Mining, Ads & Tasks, Sky Games, MGSML Shopping Store, Digital Products, Shareholders, Broadcast, and Enter Home / Inter Home."
+          belowInputText: "Upcoming Future Modules: MGSML Games Hub, Dashboard Home, Social Club (iLook), Chart Club / Chat Club, Mini Sky Exchange, Free Mining, Ads & Tasks, Sky Games, MGSML Shopping Store, Digital Products, Shareholders, Broadcast, and Enter Home / Inter Home."
         }
       ],
       socialLinks: [
         { key: "telegram", name: "Telegram Bot", color: "linear-gradient(135deg, #0284c7, #0369a1)", url: "https://t.me/mgsml_sky_official_bot" },
         { key: "telegram", name: "Telegram Channel", color: "linear-gradient(135deg, #0ea5e9, #0d9488)", url: "https://t.me/mgsml_sky_videos" },
-        { key: "company_main", name: "Google Sites Hub", color: "linear-gradient(135deg, #0d9488, #0f766e)", url: "https://sites.google.com/view/mgsmlskyprojectofficialhub/home" },
+        { key: "company_main", name: "Main Company", color: "linear-gradient(135deg, #0d9488, #0f766e)", url: "https://sites.google.com/view/mgsmlskyprojectofficialhub/home" },
         { key: "company_main", name: "Blogger News", color: "linear-gradient(135deg, #d97706, #b45309)", url: "https://mgsmlskyproject.blogspot.com/" },
-        { key: "company_main", name: "GitHub Portal", color: "linear-gradient(135deg, #334155, #1e293b)", url: "https://gourab127.github.io/Mgsml-Sky-Project-website/" },
+        { key: "company_main", name: "GitHub Site", color: "linear-gradient(135deg, #334155, #1e293b)", url: "https://gourab127.github.io/Mgsml-Sky-Project-website/" },
         { key: "youtube", name: "YouTube", color: "linear-gradient(135deg, #dc2626, #991b1b)", url: "https://youtube.com" },
         { key: "facebook", name: "Facebook", color: "linear-gradient(135deg, #1877f2, #1d4ed8)", url: "https://facebook.com" },
-        { key: "twitter", name: "Twitter / X", color: "linear-gradient(135deg, #1e293b, #0f172a)", url: "https://x.com" },
+        { key: "twitter", name: "Twitter", color: "linear-gradient(135deg, #1e293b, #0f172a)", url: "https://x.com" },
         { key: "instagram", name: "Instagram", color: "linear-gradient(135deg, #db2777, #9333ea)", url: "https://instagram.com" },
         { key: "discord", name: "Discord", color: "linear-gradient(135deg, #4f46e5, #3730a3)", url: "https://discord.com" }
       ]
@@ -1221,7 +1240,7 @@
     }
 
     function renderHome(data) {
-      document.title = `${data.companyName} — Official Portal`;
+      document.title = `${data.companyName} — Home`;
       renderColorfulName(data.companyName);
       document.getElementById("brandSubtitleDisplay").textContent = data.subtitle;
       document.getElementById("homeListHeading").textContent = data.listHeading;
