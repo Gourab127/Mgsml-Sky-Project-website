@@ -11,7 +11,7 @@
   <style>
     :root {
       --bg-dark: #050b0e;
-      --card-border: rgba(56, 189, 248, 0.24);
+      --card-border: rgba(56, 189, 248, 0.25);
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --accent-teal: #2dd4bf;
@@ -176,7 +176,7 @@
       margin-top: 3px;
     }
 
-    /* Full-Width Container with Generous Outer & Inner Margins */
+    /* Full-Width Container with Generous Margins */
     .container {
       width: 100%;
       max-width: 100%;
@@ -327,7 +327,7 @@
       margin-bottom: 18px;
     }
 
-    /* Spacious List View */
+    /* Spacious List View & Status Badges */
     .home-list {
       list-style: none;
       display: grid;
@@ -344,17 +344,35 @@
       font-size: 15px;
       font-weight: 700;
       color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .upcoming-tag {
+    .status-live-tag {
       display: inline-block;
-      margin-left: 6px;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #052e16;
+      background: linear-gradient(90deg, #4ade80, #2dd4bf);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-upcoming-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
       font-size: 11.5px;
       font-weight: 900;
       color: #0f172a;
       background: linear-gradient(90deg, #facc15, #fb923c);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     /* Buttons with Generous Gap */
@@ -470,7 +488,7 @@
     /* Official Social & Ecosystem Links Grid */
     .merged-links-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -572,7 +590,7 @@
     }
 
     .input-save-row textarea {
-      min-height: 82px;
+      min-height: 110px;
       resize: vertical;
     }
 
@@ -668,22 +686,22 @@
 
     <!-- HOME VIEW -->
     <section class="view active" id="homeView">
-      <!-- 1. Project Contents & Upcoming Future Features List -->
+      <!-- 1. Project Contents & LIVE / Upcoming Status List -->
       <div class="card grad-card-1">
-        <span class="badge">Project Contents &amp; Future Roadmap</span>
+        <span class="badge">Project Contents &amp; Live / Upcoming Status</span>
         <h1 class="heading" id="homeListHeading"></h1>
         <p class="desc" id="homeListIntro"></p>
         <ul class="home-list" id="homeListItems"></ul>
       </div>
 
-      <!-- 2. Dynamic Sections & System Highlights (Sign Up, Affiliate, User Profile, Tokens, Roadmap) -->
+      <!-- 2. Dynamic Sections (LIVE Sign Up, 3 Mining Tokens, User Profile, Affiliate & Upcoming Roadmap) -->
       <div id="homeButtonsArea"></div>
 
       <!-- 3. Support System (Gmail & Telegram Group — Empty Boxes Until Added in Admin) -->
       <div class="card grad-card-4" id="supportSystemCard">
         <span class="badge">Support System</span>
-        <h2 class="heading">Official Support Channels</h2>
-        <p class="desc">Connect with our support system via Gmail or Telegram Support Group once configured in Secret Control.</p>
+        <h2 class="heading" id="supportHeadingDisplay">Official Support Channels</h2>
+        <p class="desc" id="supportDescDisplay">Connect with our support system via Gmail or Telegram Support Group once configured in Secret Control.</p>
         <div class="support-grid">
           <div class="support-box">
             <div class="support-title">Support Gmail</div>
@@ -750,14 +768,14 @@
 
         <div class="card grad-card-1">
           <span class="badge">Individual Save Per Input</span>
-          <h2 class="heading">Edit Home Texts, Custom Box, Support &amp; Links</h2>
+          <h2 class="heading">Edit Home Texts, LIVE/Upcoming Status, Custom Box, Support &amp; Links</h2>
           <p class="desc">
-            Every input box has its own <strong>Save</strong> button beside it. Changes update the Home Page right away.
+            Format each list item as <strong>Item Title | LIVE</strong> or <strong>Item Title | Upcoming</strong>. Every input box has its own <strong>Save</strong> button beside it.
           </p>
 
           <!-- Company & Home List -->
           <div class="admin-block">
-            <div class="admin-block-title">Company Name &amp; Project Contents List</div>
+            <div class="admin-block-title">Company Name &amp; Project Contents List (Use " | LIVE " or " | Upcoming ")</div>
 
             <div class="field">
               <label for="in_companyName">Company Name</label>
@@ -792,7 +810,7 @@
             </div>
 
             <div class="field">
-              <label for="in_listLines">Project Contents &amp; Upcoming Future Features (One item per line)</label>
+              <label for="in_listLines">List Items (One per line, e.g. "Sign Up | LIVE" or "MGSML Games Hub | Upcoming")</label>
               <div class="input-save-row">
                 <textarea id="in_listLines" data-key="listLines"></textarea>
                 <button type="button" class="single-save-btn" data-save-key="listLines">Save</button>
@@ -805,7 +823,23 @@
             <div class="admin-block-title">Support System (Gmail &amp; Telegram Group)</div>
 
             <div class="field">
-              <label for="in_supportGmail">Support Gmail Address</label>
+              <label for="in_supportHeading">Support Section Heading</label>
+              <div class="input-save-row">
+                <input type="text" id="in_supportHeading" data-key="supportHeading" />
+                <button type="button" class="single-save-btn" data-save-key="supportHeading">Save</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="in_supportDesc">Support Section Description</label>
+              <div class="input-save-row">
+                <input type="text" id="in_supportDesc" data-key="supportDesc" />
+                <button type="button" class="single-save-btn" data-save-key="supportDesc">Save</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="in_supportGmail">Support Gmail Address (Empty by default)</label>
               <div class="input-save-row">
                 <input type="text" id="in_supportGmail" data-key="supportGmail" placeholder="Leave empty for now" />
                 <button type="button" class="single-save-btn" data-save-key="supportGmail">Save</button>
@@ -813,7 +847,7 @@
             </div>
 
             <div class="field">
-              <label for="in_supportTelegramGroup">Support Telegram Group Link</label>
+              <label for="in_supportTelegramGroup">Support Telegram Group Link (Empty by default)</label>
               <div class="input-save-row">
                 <input type="text" id="in_supportTelegramGroup" data-key="supportTelegramGroup" placeholder="Leave empty for now" />
                 <button type="button" class="single-save-btn" data-save-key="supportTelegramGroup">Save</button>
@@ -869,7 +903,7 @@
   </main>
 
   <script>
-    const DATA_KEY = "mgsml_sky_portal_v2";
+    const DATA_KEY = "mgsml_sky_portal_v3";
     const PIN_KEY = "mgsml_secret_pin_v1";
     const HINT_KEY = "mgsml_secret_hint_v1";
     const DEFAULT_PIN = "1234";
@@ -889,28 +923,32 @@
 
     const defaultData = {
       companyName: "MGSML SKY PROJECT",
-      subtitle: "Global Digital Ecosystem • Mining Tokens (Dec 25, 2026 Launch) • Future Roadmap",
-      listHeading: "Project Contents & Upcoming Future Features",
-      listIntro: "Active foundation today and upcoming future features across our platform:",
+      subtitle: "Global Digital Ecosystem • Live Tokens & Mining • Dec 25, 2026 Launch • Future Roadmap",
+      listHeading: "Project Contents & Live / Upcoming Modules",
+      listIntro: "Currently LIVE systems and Upcoming modules across our ecosystem:",
       listLines: [
-        "Active Core Tokens — Sky Token, Bullish Token & Joker Token (Token Launch: December 25, 2026)",
-        "Sign Up / Account Access — Upcoming Future Feature",
-        "User Profile — Upcoming Future Feature",
-        "Affiliate — Upcoming Future Feature",
-        "MGSML Games Hub — Upcoming Future Feature",
-        "Dashboard Home — Upcoming Future Feature",
-        "Social Club (iLook) — Upcoming Future Feature",
-        "Chart Club / Chat Club — Upcoming Future Feature",
-        "Mini Sky Exchange — Upcoming Future Feature",
-        "Free Mining — Upcoming Future Feature",
-        "Ads & Tasks — Upcoming Future Feature",
-        "Sky Games — Upcoming Future Feature",
-        "MGSML Shopping Store — Upcoming Future Feature",
-        "Digital Products — Upcoming Future Feature",
-        "Shareholders — Upcoming Future Feature",
-        "Broadcast — Upcoming Future Feature",
-        "Enter Home / Inter Home — Upcoming Future Feature"
+        "Sign Up System | LIVE",
+        "Sky Token Mining (3-Token Mining Ecosystem) | LIVE",
+        "Bullish Token Mining (3-Token Mining Ecosystem) | LIVE",
+        "Joker Token Mining (3-Token Mining Ecosystem) | LIVE",
+        "User Profile | LIVE",
+        "Affiliate | LIVE",
+        "MGSML Games Hub | Upcoming",
+        "Dashboard Home | Upcoming",
+        "Social Club (iLook) | Upcoming",
+        "Chart Club / Chat Club | Upcoming",
+        "Mini Sky Exchange | Upcoming",
+        "Free Mining | Upcoming",
+        "Ads & Tasks | Upcoming",
+        "Sky Games | Upcoming",
+        "MGSML Shopping Store | Upcoming",
+        "Digital Products | Upcoming",
+        "Shareholders | Upcoming",
+        "Broadcast | Upcoming",
+        "Enter Home / Inter Home | Upcoming"
       ].join("\n"),
+      supportHeading: "Official Support Channels",
+      supportDesc: "Connect with our support system via Gmail or Telegram Support Group once configured in Secret Control.",
       supportGmail: "",
       supportTelegramGroup: "",
       customHeading: "",
@@ -919,56 +957,56 @@
       customBtnUrl: "",
       buttons: [
         {
-          id: "btn_system_features",
+          id: "btn_live_core",
           gradClass: "grad-card-2",
-          heading: "Account, User Profile & Affiliate System",
-          aboveText: "Explore our planned account, profile, and affiliate capabilities featured in our system announcements.",
-          buttonLabel: "System Overview",
-          belowInputText: "Our system architecture covers Sign Up flow, User Profile management, and Affiliate participation as upcoming future features alongside our growing ecosystem.",
+          heading: "Currently LIVE Systems: Sign Up, User Profile & Affiliate",
+          aboveText: "These core account and community modules are currently LIVE in our system:",
+          buttonLabel: "All LIVE Systems",
+          belowInputText: "Currently LIVE: Sign Up, User Profile, and Affiliate are active in our ecosystem alongside our live token mining.",
           subOptions: [
             {
-              label: "Sign Up",
-              text: "Sign Up (Upcoming Future Feature): Planned user onboarding flow to join our expanding ecosystem across Web, Telegram, and Android."
+              label: "Sign Up (LIVE)",
+              text: "Sign Up (LIVE): Active user registration flow available in our system."
             },
             {
-              label: "User Profile",
-              text: "User Profile (Upcoming Future Feature): Planned profile hub for account preferences, activity overview, and ecosystem updates."
+              label: "User Profile (LIVE)",
+              text: "User Profile (LIVE): Active profile module for user account details and ecosystem activity."
             },
             {
-              label: "Affiliate",
-              text: "Affiliate (Upcoming Future Feature): Planned community referral and affiliate structure for future ecosystem growth."
+              label: "Affiliate (LIVE)",
+              text: "Affiliate (LIVE): Active affiliate and referral participation system."
             }
           ]
         },
         {
-          id: "btn_mining_tokens",
+          id: "btn_live_mining",
           gradClass: "grad-card-3",
-          heading: "Core Tokens & December 25, 2026 Launch",
-          aboveText: "View details for Sky Token, Bullish Token, and Joker Token ahead of our December 25, 2026 token launch.",
-          buttonLabel: "All Core Tokens",
-          belowInputText: "Our core ecosystem tokens are Sky Token, Bullish Token, and Joker Token, with our official token launch scheduled for December 25, 2026.",
+          heading: "3 Types of Live Token Mining (Dec 25, 2026 Launch)",
+          aboveText: "Our three mining tokens are LIVE ahead of our December 25, 2026 token launch:",
+          buttonLabel: "All 3 Live Mining Tokens",
+          belowInputText: "Active Mining Tokens (LIVE): Sky Token, Bullish Token, and Joker Token — official token launch scheduled for December 25, 2026.",
           subOptions: [
             {
-              label: "Sky Token",
-              text: "Sky Token: Core ecosystem token concept within MGSML SKY PROJECT."
+              label: "Sky Token (LIVE)",
+              text: "Sky Token (LIVE): Active mining token in MGSML SKY PROJECT."
             },
             {
-              label: "Bullish Token",
-              text: "Bullish Token: Community growth and engagement token within MGSML SKY PROJECT."
+              label: "Bullish Token (LIVE)",
+              text: "Bullish Token (LIVE): Active mining token in MGSML SKY PROJECT."
             },
             {
-              label: "Joker Token",
-              text: "Joker Token: Interactive utility and campaign token within MGSML SKY PROJECT."
+              label: "Joker Token (LIVE)",
+              text: "Joker Token (LIVE): Active mining token in MGSML SKY PROJECT."
             }
           ]
         },
         {
-          id: "btn_future_roadmap",
+          id: "btn_upcoming_roadmap",
           gradClass: "grad-card-5",
-          heading: "Upcoming Future Features Roadmap",
-          aboveText: "All modules below are planned Upcoming Future Features for phased rollout:",
-          buttonLabel: "View Future Roadmap",
-          belowInputText: "Upcoming Future Features: MGSML Games Hub, Dashboard Home, Social Club (iLook), Chart Club / Chat Club, Mini Sky Exchange, Free Mining, Ads & Tasks, Sky Games, MGSML Shopping Store, Digital Products, Shareholders, Broadcast, and Enter Home / Inter Home."
+          heading: "Upcoming Modules & Future Roadmap",
+          aboveText: "Planned modules scheduled for future phased rollout:",
+          buttonLabel: "View Upcoming Modules",
+          belowInputText: "Upcoming Modules: MGSML Games Hub, Dashboard Home, Social Club (iLook), Chart Club / Chat Club, Mini Sky Exchange, Free Mining, Ads & Tasks, Sky Games, MGSML Shopping Store, Digital Products, Shareholders, Broadcast, and Enter Home / Inter Home."
         }
       ],
       socialLinks: [
@@ -1027,6 +1065,14 @@
       return "https://" + trimmed;
     }
 
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderColorfulName(nameText) {
       const display = document.getElementById("brandNameDisplay");
       display.innerHTML = "";
@@ -1048,7 +1094,57 @@
       });
     }
 
+    function renderListItems(linesText) {
+      const ul = document.getElementById("homeListItems");
+      ul.innerHTML = "";
+
+      (linesText || "")
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((rawLine) => {
+          const li = document.createElement("li");
+          let titleText = rawLine;
+          let statusType = null;
+
+          if (rawLine.includes("|")) {
+            const parts = rawLine.split("|");
+            titleText = parts[0].trim();
+            const statusRaw = parts.slice(1).join("|").trim().toLowerCase();
+            if (statusRaw.includes("live")) statusType = "live";
+            else if (statusRaw.includes("upcoming") || statusRaw.includes("future")) statusType = "upcoming";
+          } else if (/\blive\b/i.test(rawLine) && !/upcoming/i.test(rawLine)) {
+            statusType = "live";
+            titleText = rawLine.replace(/[-–—|]?\s*\blive\b\s*$/i, "").trim();
+          } else if (/upcoming/i.test(rawLine)) {
+            statusType = "upcoming";
+            titleText = rawLine.replace(/[-–—|]?\s*upcoming(?:\s+future\s+feature)?\s*$/i, "").trim();
+          }
+
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = titleText;
+          li.appendChild(titleSpan);
+
+          if (statusType === "live") {
+            const tag = document.createElement("span");
+            tag.className = "status-live-tag";
+            tag.textContent = "LIVE";
+            li.appendChild(tag);
+          } else if (statusType === "upcoming") {
+            const tag = document.createElement("span");
+            tag.className = "status-upcoming-tag";
+            tag.textContent = "Upcoming";
+            li.appendChild(tag);
+          }
+
+          ul.appendChild(li);
+        });
+    }
+
     function renderSupportAndCustom(data) {
+      document.getElementById("supportHeadingDisplay").textContent = data.supportHeading || "Official Support Channels";
+      document.getElementById("supportDescDisplay").textContent = data.supportDesc || "";
+
       const gmailVal = (data.supportGmail || "").trim();
       const tgGroupVal = (data.supportTelegramGroup || "").trim();
 
@@ -1130,29 +1226,7 @@
       document.getElementById("brandSubtitleDisplay").textContent = data.subtitle;
       document.getElementById("homeListHeading").textContent = data.listHeading;
       document.getElementById("homeListIntro").textContent = data.listIntro;
-
-      const ul = document.getElementById("homeListItems");
-      ul.innerHTML = "";
-      (data.listLines || "")
-        .split("\n")
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .forEach((line) => {
-          const li = document.createElement("li");
-          const marker = "— Upcoming Future Feature";
-          if (line.includes(marker)) {
-            const parts = line.split(marker);
-            li.appendChild(document.createTextNode(parts[0]));
-            const badge = document.createElement("span");
-            badge.className = "upcoming-tag";
-            badge.textContent = "Upcoming Future Feature";
-            li.appendChild(badge);
-            if (parts[1]) li.appendChild(document.createTextNode(parts[1]));
-          } else {
-            li.textContent = line;
-          }
-          ul.appendChild(li);
-        });
+      renderListItems(data.listLines);
 
       const area = document.getElementById("homeButtonsArea");
       area.innerHTML = "";
@@ -1230,20 +1304,14 @@
       renderMergedSocialLinks(data.socialLinks);
     }
 
-    function esc(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function renderAdminInputs(data) {
       document.getElementById("in_companyName").value = data.companyName;
       document.getElementById("in_subtitle").value = data.subtitle;
       document.getElementById("in_listHeading").value = data.listHeading;
       document.getElementById("in_listIntro").value = data.listIntro;
       document.getElementById("in_listLines").value = data.listLines;
+      document.getElementById("in_supportHeading").value = data.supportHeading || "";
+      document.getElementById("in_supportDesc").value = data.supportDesc || "";
       document.getElementById("in_supportGmail").value = data.supportGmail || "";
       document.getElementById("in_supportTelegramGroup").value = data.supportTelegramGroup || "";
       document.getElementById("in_customHeading").value = data.customHeading || "";
@@ -1330,11 +1398,16 @@
       socialBlock.innerHTML = `<div class="admin-block-title">Official Links (Telegram, Hubs &amp; Social)</div>`;
 
       data.socialLinks.forEach((item, sIdx) => {
+        const sNameKey = `socialName:${sIdx}`;
         const sKey = `socialUrl:${sIdx}`;
         const rowDiv = document.createElement("div");
         rowDiv.className = "field";
         rowDiv.innerHTML = `
-          <label>${esc(item.name)} Link URL</label>
+          <label>${esc(item.name)} Label &amp; Link URL</label>
+          <div class="input-save-row" style="margin-bottom:8px;">
+            <input type="text" data-key="${sNameKey}" value="${esc(item.name)}" placeholder="Button label" />
+            <button type="button" class="single-save-btn" data-save-key="${sNameKey}">Save</button>
+          </div>
           <div class="input-save-row">
             <input type="text" data-key="${sKey}" value="${esc(item.url)}" placeholder="https://..." />
             <button type="button" class="single-save-btn" data-save-key="${sKey}">Save</button>
@@ -1359,6 +1432,8 @@
       else if (key === "listHeading") data.listHeading = val;
       else if (key === "listIntro") data.listIntro = val;
       else if (key === "listLines") data.listLines = val;
+      else if (key === "supportHeading") data.supportHeading = val;
+      else if (key === "supportDesc") data.supportDesc = val;
       else if (key === "supportGmail") data.supportGmail = val.trim();
       else if (key === "supportTelegramGroup") data.supportTelegramGroup = val.trim();
       else if (key === "customHeading") data.customHeading = val;
@@ -1383,6 +1458,9 @@
       } else if (key.startsWith("subText:")) {
         const [, bIdx, oIdx] = key.split(":").map(Number);
         if (data.buttons[bIdx]?.subOptions?.[oIdx]) data.buttons[bIdx].subOptions[oIdx].text = val;
+      } else if (key.startsWith("socialName:")) {
+        const sIdx = Number(key.split(":")[1]);
+        if (data.socialLinks[sIdx]) data.socialLinks[sIdx].name = val.trim() || data.socialLinks[sIdx].name;
       } else if (key.startsWith("socialUrl:")) {
         const sIdx = Number(key.split(":")[1]);
         if (data.socialLinks[sIdx]) data.socialLinks[sIdx].url = val.trim();
